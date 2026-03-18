@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Seleccionar Local</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; margin:0; padding:0; }
+    body { margin:0; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+  var map = L.map('map').setView([15.769197, -96.13546], 15); // La Crucecita
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+
+  var marker = L.marker([15.769197, -96.13546]).addTo(map);
+
+  map.on('click', function(e) {
+    marker.setLatLng(e.latlng);
+    alert("Lat: " + e.latlng.lat + ", Lng: " + e.latlng.lng); // por ahora muestra la ubicación
+    // Más adelante puedes enviar estos valores a Appsmith via URL o API
+  });
+</script>
+</body>
+</html>
